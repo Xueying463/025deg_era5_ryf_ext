@@ -1,6 +1,6 @@
 contact: Ryan Holmes
 email: ryan.holmes@bom.gov.au
-created: 2022-05-23
+created: '2026-02-02'
 description: |-
   0.25 degree ACCESS-OM2 global model configuration under the RYF9091 Repeat
   Year Forcing strategy outlined by Stewart et al. (2020), 
@@ -24,10 +24,24 @@ notes: |-
   which is supported by the Australian Government."
   (c) let us know of any publications which use these models or data so we can add them to our list:
   https://scholar.google.com/citations?hl=en&user=inVqu_4AAAAJ
-url: https://github.com/COSIMA/025deg_era5_ryf
+url: https://github.com/rmholmes/025deg_era5_ryf.git
 keywords:
-  - quarter
-  - cosima
-  - access-om2-025
-  - era5
-  - ryf
+- quarter
+- cosima
+- access-om2-025
+- era5
+- ryf
+experiment_uuid: 473c88eb-bbcc-487a-b000-1a886cd18158
+parent_experiment: b03aff71-af37-4b43-b52e-74e1818c7cf4
+name: 025_era5_ryf_30_v2-control-30-v2-473c88eb
+model: ACCESS-OM2
+schema_version:  # The version of the schema (string)
+long_description: # Long description of the experiment (string)
+realm: # The realm(s) included in the experiment (string)
+frequency: # The frequency(/ies) included in the experiment (string)
+variable: # The variable(s) included in the experiment (string)
+nominal_resolution: # The nominal resolution(s) of model(s) used in the experiment (string)
+version: # The version of the experiment (number, string)
+reference: # Citation or reference information (string)
+license: # License of the experiment (string)
+related_experiments: # experiment_uuids for any related experiment(s) (string)
