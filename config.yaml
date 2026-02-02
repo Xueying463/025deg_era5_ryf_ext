@@ -2,7 +2,7 @@
 
 # If submitting to a different project to your default, uncomment line below 
 # and change project code as appropriate; also set shortpath below
-# project: v45
+project: e14
 
 # Force payu to always find, and save, files in this scratch project directory
 # (you may need to add the corresponding PBS -l storage flag in sync_data.sh)
@@ -17,25 +17,27 @@ name: common
 model: access-om2
 input: /g/data/ik11/inputs/ERA5/input/remap
 submodels:
-    - name: atmosphere
-      model: yatm
-      exe: /g/data/ik11/inputs/access-om2/bin/yatm_70e2c46.exe
-      input:
-            - /g/data/ik11/inputs/access-om2/input_20201102/yatm_025deg
-            - /g/data/ik11/inputs/ERA5/input/RYF
-      ncpus: 1
+- name: atmosphere
+  model: yatm
+  exe: /g/data/ik11/inputs/access-om2/bin/yatm_70e2c46.exe
+  input:
+  - /g/data/ik11/inputs/access-om2/input_20201102/yatm_025deg
+  - /g/data/ik11/inputs/ERA5/input/RYF
+  ncpus: 1
 
-    - name: ocean
-      model: mom
-      exe: /g/data/ik11/inputs/access-om2/bin/fms_ACCESS-OM-BGC_9b8ec93_libaccessom2_70e2c46.x
-      input: /g/data/ik11/inputs/access-om2/input_20201102/mom_025deg
-      ncpus: 1455
+- name: ocean
+  model: mom
+  exe: 
+    /g/data/ik11/inputs/access-om2/bin/fms_ACCESS-OM-BGC_9b8ec93_libaccessom2_70e2c46.x
+  input: /g/data/ik11/inputs/access-om2/input_20201102/mom_025deg
+  ncpus: 1455
 
-    - name: ice
-      model: cice5
-      exe: /g/data/ik11/inputs/ERA5/bin/cice_auscom_1440x1080_480p_1a98130_libaccessom2_70e2c46.exe
-      input: /g/data/ik11/inputs/access-om2/input_20201102/cice_025deg
-      ncpus: 361
+- name: ice
+  model: cice5
+  exe: 
+    /g/data/ik11/inputs/ERA5/bin/cice_auscom_1440x1080_480p_1a98130_libaccessom2_70e2c46.exe
+  input: /g/data/ik11/inputs/access-om2/input_20201102/cice_025deg
+  ncpus: 361
 
 # Collation
 collate:
@@ -54,14 +56,16 @@ restart_freq: 1  # use tidy_restarts.py instead
 mpirun: --mca io ompio --mca io_ompio_num_aggregators 1
 qsub_flags: -W umask=027
 env:
-    UCX_LOG_LEVEL: 'error'
+  UCX_LOG_LEVEL: error
 # set number of cores per node (28 for normalbw, 48 for normal on gadi)
 platform:
-    nodesize: 48
+  nodesize: 48
 # sweep and resubmit on specific errors - see https://github.com/payu-org/payu/issues/241#issuecomment-610739771
 userscripts:
-    error: resub.sh
-    run: rm -f resubmit.count
+  error: resub.sh
+  run: rm -f resubmit.count
 
 # DANGER! Do not uncomment this without checking the script is syncing to the correct location!
-postscript: sync_data.sh
+# postscript: sync_data.sh
+
+restart: /g/data/ik11/outputs/access-om2-025/025deg_era5_ryf/restart033
