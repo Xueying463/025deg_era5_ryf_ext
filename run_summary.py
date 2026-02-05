@@ -182,7 +182,7 @@ def parse_pbs_log(fname):
             for key, op in search_items.items():
                 try:
                     parsed_items[key] = op(line.split(key)[1].split())
-                except IndexError:  # key not present in this line
+                except (IndexError, ValueError):  # key not present in this line
                     continue
 
     # change to more self-explanatory keys
