@@ -52,7 +52,7 @@ collate:
 # Misc
 runlog: true
 stacksize: unlimited
-restart_freq: 1  # use tidy_restarts.py instead
+restart_freq: '50YS'  # use tidy_restarts.py instead
 mpirun: --mca io ompio --mca io_ompio_num_aggregators 1
 qsub_flags: -W umask=027
 env:
@@ -66,6 +66,9 @@ userscripts:
   run: rm -f resubmit.count
 
 # DANGER! Do not uncomment this without checking the script is syncing to the correct location!
-# postscript: sync_data.sh
+sync:
+    enable: True
+    path: /g/data/ik11/outputs/access-om2-025/025_era5_ryf_30_v2-control-30-v2-473c88eb
+    restarts: True
 
 # restart: /g/data/ik11/outputs/access-om2-025/025deg_era5_ryf/restart032

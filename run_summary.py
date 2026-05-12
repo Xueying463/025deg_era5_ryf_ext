@@ -40,7 +40,7 @@ except ImportError:  # BUG: don't get this exception if payu module loaded, even
     raise
 import nmltab  # from https://github.com/aekiss/nmltab
 import warnings
-warnings.simplefilter('ignore', np.RankWarning)
+# warnings.simplefilter('ignore', np.RankWarning)
 
 
 def num(s):
