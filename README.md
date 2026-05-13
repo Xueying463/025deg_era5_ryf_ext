@@ -17,16 +17,16 @@ We request that users of this or other ACCESS-OM2 model code:
 
 
 # Experiment History & Data Lineage
-This dataset is a direct continuation of the ERA5-RYF spin-up run initially conducted by Ryan Holmes.
+This dataset is a direct continuation of the ERA5-RYF spin-up initially run by Ryan Holmes.
 
-Previous Data (Years 0–32): The outputs for the first 33 years are stored at: 
-  `/g/data/ik11/outputs/access-om2-025/025deg_era5_ryf/`
-Current Data (Years 33–499): This directory contains the spin-up extension for Years 33 through 499, which is initialized from the final restart file (`/g/data/ik11/outputs/access-om2-025/025deg_era5_ryf/restart032`) of the previous run.
+Years 0–32 (Previous Data): The outputs for the first 33 years are stored at: 
+`/g/data/ik11/outputs/access-om2-025/025deg_era5_ryf/`
+
+Years 33–499 (Current Data): This directory contains the spin-up extension. It was initialized from the final restart file of the previous run (`/g/data/ik11/outputs/access-om2-025/025deg_era5_ryf/restart032`).
 
 
-# Folder Naming & Internal Metadata
-To maintain chronological consistency with the original run, the `output` and `restart` folders in this directory were intentionally offset post-execution. They start from `output033` (Year 33) and end at `output499` (Year 499).
+# Folder Naming & Indexing Offsets
+To maintain chronological consistency with the original run, the physical output and restart folders were renamed after the model execution to match the actual model years. They now range from `output033` (Year 33) to `output499` (Year 499).
 
-Because this renaming was applied after the model execution, the internal Payu metadata and log files retain their original execution sequence (Runs 0 to 466). Please be aware of the following indexing offsets when parsing the data:
-1. Files within the `pbs_logs` and `payu_jobs` directories use the internal execution indices `0` to `466`.
-2. Internal manifests (e.g., `output*/manifests/restart.yaml`) also reference the original indices. For example, the physical folder `output034` corresponds to internal execution `run 1`, and its manifest points to a restart state originally named `restart000` (now `restart033`).
+Because this renaming was applied post-execution, the internal Payu metadata and log files still retain their original execution sequence (Runs 0 to 466).
+* Example: The physical folder `output034` corresponds to internal execution `run 1`. Its manifest points to a restart state originally named `restart000` (which is now physically `restart033`).
