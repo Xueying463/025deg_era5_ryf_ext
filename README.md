@@ -23,10 +23,3 @@ Years 0–32 (Previous Data): The outputs for the first 33 years are stored at:
 `/g/data/ik11/outputs/access-om2-025/025deg_era5_ryf/`
 
 Years 33–499 (Current Data): This directory contains the spin-up extension. It was initialized from the final restart file of the previous run (`/g/data/ik11/outputs/access-om2-025/025deg_era5_ryf/restart032`).
-
-
-## Folder Naming & Indexing Offsets
-To maintain chronological consistency with the original run, the physical output and restart folders were renamed after the model execution to match the actual model years. They now range from `output033` (Year 33) to `output499` (Year 499).
-
-Because this renaming was applied post-execution, the internal Payu metadata and log files still retain their original execution sequence (Runs 0 to 466).
-* Example: The physical folder `output034` corresponds to internal execution `run 1`. Its manifest points to a restart state originally named `restart000` (which is now physically `restart033`).
